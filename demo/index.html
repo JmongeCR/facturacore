@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar demo · FacturaCore</title>
+<meta name="description" content="Conocé FacturaCore en una demo sin compromiso. Completá el formulario y te contactamos.">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.demo-wrap{min-height:calc(100vh - var(--nav-h) - 120px);display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.demo-left{background:var(--blue);color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.demo-left .eyebrow{color:var(--blue-soft);letter-spacing:.08em}
+.demo-left h1{margin-top:16px;font-size:clamp(1.75rem,1rem + 2.5vw,2.75rem);font-weight:600;letter-spacing:-.03em;line-height:1.1;color:#fff}
+.demo-left p{margin-top:16px;color:rgba(255,255,255,.75);font-size:1rem;max-width:38ch;line-height:1.65}
+.demo-perks{margin-top:40px;display:flex;flex-direction:column;gap:14px;list-style:none}
+.demo-perks li{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,.85);font-size:.9375rem}
+.demo-perks li::before{content:'';display:inline-block;width:18px;height:18px;min-width:18px;border-radius:50%;border:2px solid var(--blue-soft);margin-top:2px}
+.demo-perks li strong{color:#fff}
+
+.demo-right{background:var(--paper);padding:64px 56px;display:flex;flex-direction:column;justify-content:center}
+.demo-right h2{font-size:1.3125rem;font-weight:600;letter-spacing:-.015em;margin-bottom:28px}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.form-group label{font-size:.875rem;font-weight:500;color:var(--ink)}
+.form-group label .req{color:var(--blue);margin-left:2px}
+.form-group input,
+.form-group select,
+.form-group textarea{font-family:var(--sans);font-size:.9375rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 14px;width:100%;box-sizing:border-box;transition:border-color .15s,box-shadow .15s;outline:none}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.form-group textarea{resize:vertical;min-height:96px}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2342526A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.form-submit{margin-top:8px}
+.form-submit .btn{width:100%;justify-content:center;min-height:50px;font-size:1rem}
+.form-note{margin-top:12px;text-align:center;font-size:.8125rem;color:var(--ink-3)}
+.form-note a{color:var(--ink-3)}
+
+@media(max-width:767px){
+  .demo-wrap{grid-template-columns:1fr}
+  .demo-left{padding:40px 24px}
+  .demo-right{padding:40px 24px}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="FacturaCore, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E3A5F"/><path d="M9 10h14M9 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 22.5l3 3 6.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Factura<b>Core</b></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#funciones">Funciones</a></li>
+        <li><a href="/#planes">Planes</a></li>
+        <li><a href="/docs">Docs</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener" class="nav-login">Ingresar</a>
+      <a href="/demo" class="btn btn-primary btn-sm" aria-current="page">Solicitar demo</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="demo-wrap">
+
+  <!-- Izquierda: pitch -->
+  <div class="demo-left">
+    <p class="eyebrow">Demo gratuita</p>
+    <h1>Conocé FacturaCore en 30 minutos.</h1>
+    <p>Te mostramos el sistema en vivo, resolvemos tus dudas y te ayudamos a saber qué plan se ajusta a tu negocio.</p>
+    <ul class="demo-perks">
+      <li><strong>Sin compromiso</strong> — probás antes de decidir.</li>
+      <li><strong>Con tu caso real</strong> — te mostramos cómo facturar tu tipo de negocio.</li>
+      <li><strong>Setup incluido</strong> — si avanzás, te ayudamos a conectar tu empresa a Hacienda.</li>
+    </ul>
+  </div>
+
+  <!-- Derecha: formulario -->
+  <div class="demo-right">
+    <h2>Completá tus datos</h2>
+    <form
+      action="https://formsubmit.co/jjosuemonge@gmail.com"
+      method="POST"
+      novalidate
+    >
+      <!-- Configuración Formsubmit -->
+      <input type="hidden" name="_subject" value="Solicitud de demo — FacturaCore">
+      <input type="hidden" name="_next" value="https://facturacore.vercel.app/demo/gracias">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre<span class="req">*</span></label>
+          <input type="text" id="nombre" name="Nombre" required placeholder="Tu nombre" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="empresa">Empresa</label>
+          <input type="text" id="empresa" name="Empresa" placeholder="Nombre de tu empresa" autocomplete="organization">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="correo">Correo electrónico<span class="req">*</span></label>
+          <input type="email" id="correo" name="Correo" required placeholder="tu@correo.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="Teléfono" placeholder="8888-8888" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="plan">Plan de interés</label>
+        <select id="plan" name="Plan">
+          <option value="" disabled selected>— Seleccioná uno —</option>
+          <option>Esencial (₡3.900 + IVA / mes)</option>
+          <option>Negocio (₡7.900 + IVA / mes)</option>
+          <option>Contador (₡19.900 + IVA / mes)</option>
+          <option>No sé todavía</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mensaje">¿Algo más que quieras contarnos?</label>
+        <textarea id="mensaje" name="Mensaje" placeholder="Contanos sobre tu negocio, cuántas facturas emitís al mes, si usás algún sistema de administración…"></textarea>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn btn-primary">Solicitar demo →</button>
+      </div>
+      <p class="form-note">Al enviar aceptás nuestra <a href="/legal/privacidad">Política de Privacidad</a>.</p>
+    </form>
+  </div>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="/" class="brand"><span>Factura<b>Core</b></span></a>
+    <p class="foot-copy">© 2026 FacturaCore · Comprobantes electrónicos v4.4 · Costa Rica</p>
+    <ul class="foot-links">
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/legal/privacidad">Privacidad</a></li>
+      <li><a href="/legal/terminos">Términos</a></li>
+      <li><a href="/legal/pagos">Pagos</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+      <li><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
