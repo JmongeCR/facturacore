@@ -98,7 +98,10 @@ main{background:var(--wash);padding-block:56px 72px}
   <div class="demo-form">
     <h2>Completá tus datos</h2>
     <form id="demo-form">
-      <input type="text" id="honey" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="hidden" name="access_key" value="f00f86ce-5e67-45fe-81fe-d3df65844c0d">
+      <input type="hidden" name="subject" value="Solicitud de demo — FacturaCore">
+      <input type="hidden" name="redirect" value="https://facturacore.vercel.app/demo/gracias">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
 
       <div class="form-row">
         <div class="form-group">
@@ -165,33 +168,30 @@ main{background:var(--wash);padding-block:56px 72px}
 
 <script src="/assets/site.js" defer></script>
 <script>
-document.getElementById('demo-form').addEventListener('submit', function(e) {
+document.getElementById('demo-form').addEventListener('submit', async function(e) {
   e.preventDefault();
-  if (document.getElementById('honey').value) return;
-  var f = this;
-  var nombre  = f.querySelector('#nombre').value.trim();
-  var empresa = f.querySelector('#empresa').value.trim();
-  var correo  = f.querySelector('#correo').value.trim();
-  var telefono= f.querySelector('#telefono').value.trim();
-  var plan    = f.querySelector('#plan').value;
-  var mensaje = f.querySelector('#mensaje').value.trim();
-  if (!nombre || !correo) {
-    f.querySelector('#nombre').reportValidity();
-    f.querySelector('#correo').reportValidity();
-    return;
+  var btn = this.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  var data = new FormData(this);
+  try {
+    var res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: data
+    });
+    var json = await res.json();
+    if (json.success) {
+      window.location.href = '/demo/gracias';
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Solicitar demo →';
+      alert('Hubo un error al enviar. Intentá de nuevo.');
+    }
+  } catch(err) {
+    btn.disabled = false;
+    btn.textContent = 'Solicitar demo →';
+    alert('Hubo un error al enviar. Intentá de nuevo.');
   }
-  var body = 'Nombre: ' + nombre
-    + (empresa  ? '\nEmpresa: '   + empresa  : '')
-    + '\nCorreo: '  + correo
-    + (telefono ? '\nTeléfono: '  + telefono : '')
-    + (plan     ? '\nPlan: '      + plan     : '')
-    + (mensaje  ? '\n\nMensaje:\n' + mensaje  : '');
-  window.location.href = 'mailto:jjosuemonge@gmail.com'
-    + '?subject=' + encodeURIComponent('Solicitud de demo — FacturaCore')
-    + '&body='    + encodeURIComponent(body);
-  setTimeout(function() {
-    window.location.href = '/demo/gracias';
-  }, 1000);
 });
 </script>
 </body>
