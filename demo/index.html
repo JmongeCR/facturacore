@@ -97,15 +97,8 @@ main{background:var(--wash);padding-block:56px 72px}
   <!-- Formulario inferior -->
   <div class="demo-form">
     <h2>Completá tus datos</h2>
-    <form
-      action="https://formsubmit.co/jjosuemonge@gmail.com"
-      method="POST"
-    >
-      <input type="hidden" name="_subject" value="Solicitud de demo — FacturaCore">
-      <input type="hidden" name="_next" value="https://facturacore.vercel.app/demo/gracias">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form id="demo-form">
+      <input type="text" id="honey" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="form-row">
         <div class="form-group">
@@ -171,5 +164,35 @@ main{background:var(--wash);padding-block:56px 72px}
 </footer>
 
 <script src="/assets/site.js" defer></script>
+<script>
+document.getElementById('demo-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (document.getElementById('honey').value) return;
+  var f = this;
+  var nombre  = f.querySelector('#nombre').value.trim();
+  var empresa = f.querySelector('#empresa').value.trim();
+  var correo  = f.querySelector('#correo').value.trim();
+  var telefono= f.querySelector('#telefono').value.trim();
+  var plan    = f.querySelector('#plan').value;
+  var mensaje = f.querySelector('#mensaje').value.trim();
+  if (!nombre || !correo) {
+    f.querySelector('#nombre').reportValidity();
+    f.querySelector('#correo').reportValidity();
+    return;
+  }
+  var body = 'Nombre: ' + nombre
+    + (empresa  ? '\nEmpresa: '   + empresa  : '')
+    + '\nCorreo: '  + correo
+    + (telefono ? '\nTeléfono: '  + telefono : '')
+    + (plan     ? '\nPlan: '      + plan     : '')
+    + (mensaje  ? '\n\nMensaje:\n' + mensaje  : '');
+  window.location.href = 'mailto:jjosuemonge@gmail.com'
+    + '?subject=' + encodeURIComponent('Solicitud de demo — FacturaCore')
+    + '&body='    + encodeURIComponent(body);
+  setTimeout(function() {
+    window.location.href = '/demo/gracias';
+  }, 1000);
+});
+</script>
 </body>
 </html>
