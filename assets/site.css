@@ -267,3 +267,11 @@ section[id],[id].anchor{scroll-margin-top:calc(var(--nav-h) + 16px)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+/* ── API section ─────────────────────────────────────────── */
+.api-props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.api-prop{padding:24px;background:var(--wash);border:1px solid var(--line);border-radius:12px}
+.api-prop-name{font-weight:600;margin-bottom:8px;font-size:.9375rem}
+.api-prop p{color:var(--ink-2);font-size:.9375rem;margin:0}
+.api-prop code{font-family:var(--mono);font-size:.8rem;background:var(--tint);color:var(--blue);padding:1px 5px;border-radius:4px}
+@media(max-width:767px){.api-props{grid-template-columns:1fr}}

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentación API · FacturaCore</title>
+<meta name="description" content="Guía de integración de la API de FacturaCore: autenticación, emisión de comprobantes, webhooks y manejo de errores.">
+<meta name="theme-color" content="#1E3A5F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="FacturaCore, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E3A5F"/><path d="M9 10h14M9 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 22.5l3 3 6.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Factura<b>Core</b></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#funciones">Funciones</a></li>
+        <li><a href="/#planes">Planes</a></li>
+        <li><a href="/docs" aria-current="page">Docs</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener" class="nav-login">Ingresar</a>
+      <a href="/#contacto" class="btn btn-primary btn-sm">Solicitar demo</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs-wrap">
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar">
+    <p class="docs-sidebar-label">En esta página</p>
+    <ul>
+      <li><a href="#como-funciona">1. Cómo funciona</a></li>
+      <li><a href="#autenticacion">2. Autenticación</a></li>
+      <li><a href="#antes-de-emitir">3. Antes de emitir</a></li>
+      <li><a href="#emitir">4. Emitir un comprobante</a></li>
+      <li><a href="#estados">5. Estados</a></li>
+      <li><a href="#consultar">6. Consultar y descargar</a></li>
+      <li><a href="#webhooks">7. Webhooks</a></li>
+      <li><a href="#errores">8. Errores</a></li>
+      <li><a href="#ambientes">9. Ambientes</a></li>
+      <li><a href="#checklist">10. Checklist</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content -->
+  <div class="docs-body">
+
+    <header>
+      <p class="eyebrow">API</p>
+      <h1>Documentación API</h1>
+      <p class="doc-lead">Con la API de FacturaCore tu sistema emite comprobantes electrónicos a Hacienda, consulta su estado y descarga el XML firmado y el PDF, sin pasar por la pantalla web.</p>
+      <div class="doc-meta">
+        <span>Formato: JSON sobre HTTPS</span>
+        <span>Versión: <code>/api/v1</code></span>
+        <span>URL base: <code>https://api.facturacore.dedyn.io</code></span>
+      </div>
+    </header>
+
+    <!-- 1. Cómo funciona -->
+    <section class="docs-section" id="como-funciona">
+      <h2>1. Cómo funciona</h2>
+      <ol>
+        <li>Un administrador de tu cuenta crea una <strong>API key</strong> desde <em>Configuración → API keys</em>.</li>
+        <li>Tu sistema envía esa key en el encabezado <code>X-Api-Key</code> en cada petición.</li>
+        <li>Al emitir, FacturaCore calcula los impuestos, asigna el consecutivo y la clave de 50 dígitos, genera el XML, lo firma con el certificado de tu empresa y lo envía a Hacienda.</li>
+        <li>La respuesta de Hacienda llega <strong>después</strong>: la emisión es asíncrona. Consultás el estado con el <code>id</code> que recibís, o esperás un webhook.</li>
+      </ol>
+      <div class="callout">
+        <strong>Requisito previo:</strong> la empresa debe tener cargados sus credenciales ATV y su certificado <code>.p12</code> en <em>Configuración → Empresa</em> antes de emitir.
+      </div>
+      <div class="callout callout-warn">
+        <strong>Disponibilidad:</strong> el acceso por API depende del plan. Si tu plan no lo incluye, no vas a ver la pestaña <em>API keys</em> en Configuración.
+      </div>
+    </section>
+
+    <!-- 2. Autenticación -->
+    <section class="docs-section" id="autenticacion">
+      <h2>2. Autenticación</h2>
+
+      <h3>Crear una API key</h3>
+      <ol>
+        <li>Entrá a la web con un usuario <strong>Administrador</strong>.</li>
+        <li>Abrí <em>Configuración → API keys</em> y presioná <strong>Nueva API key</strong>.</li>
+        <li>Poné un nombre que te permita reconocerla (por ejemplo, <code>ERP de Comercial XYZ</code>) y, si querés, una fecha de expiración (máximo 2 años).</li>
+        <li>Copiá la key en ese momento. <strong>No se vuelve a mostrar.</strong> Si la perdés, tenés que crear otra.</li>
+      </ol>
+      <p>Cada cuenta puede tener hasta <strong>10 keys activas</strong>.</p>
+
+      <h3>Usar la key</h3>
+      <pre><code>curl -H "X-Api-Key: TU_KEY" https://api.facturacore.dedyn.io/api/v1/documents</code></pre>
+      <p>Si la key es válida, la respuesta es <code>200</code>. Si falta, es incorrecta, expiró o fue revocada, la respuesta es <code>401</code>.</p>
+
+      <h3>Qué puede hacer una key</h3>
+      <p>Una key tiene el rol <strong>Contador</strong> de la cuenta:</p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Puede</th><th>No puede</th></tr></thead>
+          <tbody>
+            <tr><td>Emitir y previsualizar comprobantes</td><td>Crear, listar o revocar API keys</td></tr>
+            <tr><td>Consultar documentos y su estado</td><td>Administrar usuarios</td></tr>
+            <tr><td>Descargar XML, respuesta de Hacienda y PDF</td><td>Configurar webhooks</td></tr>
+            <tr><td>Consultar clientes, productos, empresas y sucursales</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">
+        <strong>Guardá la key como un secreto.</strong> Ponela en una variable de entorno o en un gestor de secretos, nunca en el código ni en el navegador. Si sospechás que se filtró, revocala y creá otra.
+      </div>
+    </section>
+
+    <!-- 3. Antes de emitir -->
+    <section class="docs-section" id="antes-de-emitir">
+      <h2>3. Antes de emitir: datos que necesitás</h2>
+      <p>Para emitir necesitás los identificadores de tu empresa y de la sucursal. Se obtienen una sola vez:</p>
+      <pre><code># Tus empresas (copiá el "id" de la que va a emitir)
+curl -H "X-Api-Key: $KEY" https://api.facturacore.dedyn.io/api/v1/companies
+
+# Las sucursales de esa empresa
+curl -H "X-Api-Key: $KEY" https://api.facturacore.dedyn.io/api/v1/companies/{companyId}/branches</code></pre>
+
+      <p>Los listados vienen paginados:</p>
+      <pre><code>{
+  "items": [ { "id": "…", "nombre": "…" } ],
+  "totalCount": 18,
+  "page": 1,
+  "pageSize": 25,
+  "totalPages": 1,
+  "hasNext": false,
+  "hasPrevious": false
+}</code></pre>
+      <p>Parámetros de paginación y filtro: <code>page</code>, <code>pageSize</code>, <code>search</code>, <code>status</code>, <code>type</code>, <code>dateFrom</code>, <code>dateTo</code>, <code>isActive</code>, <code>clientId</code>.</p>
+
+      <h3>Clientes y productos</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Método</th><th>Ruta</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/clients</code></td><td>Listar clientes</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/clients/{id}</code></td><td>Ver un cliente</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/clients/lookup/{cedula}</code></td><td>Buscar por cédula</td></tr>
+            <tr><td><span class="method method-post">POST</span></td><td><code>/api/v1/clients</code></td><td>Crear un cliente</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/products</code></td><td>Listar productos</td></tr>
+            <tr><td><span class="method method-post">POST</span></td><td><code>/api/v1/products</code></td><td>Crear un producto</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Emitir -->
+    <section class="docs-section" id="emitir">
+      <h2>4. Emitir un comprobante</h2>
+      <p><span class="method method-post">POST</span> <code>/api/v1/documents</code></p>
+
+      <h3>Ejemplo: factura electrónica con una línea</h3>
+      <pre><code>curl -X POST https://api.facturacore.dedyn.io/api/v1/documents \
+  -H "X-Api-Key: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "documentType": "FE",
+    "companyId": "ID-DE-LA-EMPRESA",
+    "branchId": "ID-DE-LA-SUCURSAL",
+    "clientId": "ID-DEL-CLIENTE",
+    "condicionVenta": "Contado",
+    "medioPago": "Efectivo",
+    "codigoMoneda": "CRC",
+    "tipoCambio": 1,
+    "idempotencyKey": "7f9c2c0e-5b1a-4f4e-9a52-3c0d8f1b2a11",
+    "lines": [
+      {
+        "numeroLinea": 1,
+        "codigoCabys": "8314200000000",
+        "detalle": "Servicio de consultoría",
+        "cantidad": 1,
+        "unidadMedida": "Unid",
+        "precioUnitario": 50000,
+        "isService": true,
+        "codigoImpuesto": "IVA",
+        "codigoTarifa": "General",
+        "tarifaImpuesto": 13
+      }
+    ]
+  }'</code></pre>
+      <div class="callout">El <code>codigoCabys</code> del ejemplo es ilustrativo. Usá el código del catálogo CABYS de Hacienda que corresponda a tu producto o servicio.</div>
+
+      <h3>Campos de la petición</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td>documentType</td><td>texto</td><td>Tipo de comprobante. Ver tabla de tipos.</td></tr>
+            <tr><td>companyId</td><td>UUID</td><td>Empresa que emite.</td></tr>
+            <tr><td>branchId</td><td>UUID</td><td>Sucursal que emite.</td></tr>
+            <tr><td>clientId</td><td>UUID, opcional</td><td>Cliente receptor.</td></tr>
+            <tr><td>condicionVenta</td><td>texto</td><td>Por defecto <code>Contado</code>.</td></tr>
+            <tr><td>plazoCredito</td><td>entero</td><td>Días de plazo si la venta es a crédito.</td></tr>
+            <tr><td>medioPago</td><td>texto</td><td>Por defecto <code>Efectivo</code>.</td></tr>
+            <tr><td>codigoMoneda</td><td>texto</td><td>Por defecto <code>CRC</code>.</td></tr>
+            <tr><td>tipoCambio</td><td>número</td><td>Por defecto <code>1</code>. Indicalo si la moneda no es colones.</td></tr>
+            <tr><td>observaciones</td><td>texto, opcional</td><td>Nota libre del comprobante.</td></tr>
+            <tr><td>codigoActividad</td><td>texto, opcional</td><td>Código de actividad económica. Si no lo enviás, se usa el de la empresa.</td></tr>
+            <tr><td>idempotencyKey</td><td>texto, opcional</td><td>Para reintentos seguros. Ver más abajo.</td></tr>
+            <tr><td>lines</td><td>arreglo</td><td>Líneas de detalle (al menos una).</td></tr>
+            <tr><td>references</td><td>arreglo</td><td>Documentos referenciados. Obligatorio para NC y ND.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Campos de cada línea</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Campo</th><th>Tipo</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td>numeroLinea</td><td>entero</td><td>Consecutivo de la línea, empezando en 1.</td></tr>
+            <tr><td>productId</td><td>UUID, opcional</td><td>Producto de tu catálogo.</td></tr>
+            <tr><td>codigoCabys</td><td>texto</td><td>Código CABYS de 13 dígitos.</td></tr>
+            <tr><td>codigoComercial</td><td>texto, opcional</td><td>Tu código interno.</td></tr>
+            <tr><td>detalle</td><td>texto</td><td>Descripción de la línea.</td></tr>
+            <tr><td>cantidad</td><td>número</td><td>Cantidad.</td></tr>
+            <tr><td>unidadMedida</td><td>texto</td><td><code>Unid</code>, <code>Kg</code>, <code>m</code>, <code>m2</code>, <code>m3</code>, <code>L</code>, <code>cm</code>, <code>Sp</code>, <code>Os</code> u <code>Otros</code>. Por defecto <code>Unid</code>.</td></tr>
+            <tr><td>precioUnitario</td><td>número</td><td>Precio antes de impuestos.</td></tr>
+            <tr><td>montoDescuento</td><td>número</td><td>Descuento de la línea. Por defecto 0.</td></tr>
+            <tr><td>naturalezaDescuento</td><td>texto, opcional</td><td>Motivo del descuento.</td></tr>
+            <tr><td>isService</td><td>booleano</td><td><code>true</code> si es servicio, <code>false</code> si es mercancía.</td></tr>
+            <tr><td>codigoImpuesto</td><td>texto</td><td>Por defecto <code>IVA</code>.</td></tr>
+            <tr><td>codigoTarifa</td><td>texto</td><td>Tarifa de IVA. Ver tabla de tarifas.</td></tr>
+            <tr><td>tarifaImpuesto</td><td>número</td><td>Porcentaje, por ejemplo <code>13</code>.</td></tr>
+            <tr><td>tipoDocExoneracion, numeroDocExoneracion, porcentajeExoneracion</td><td>opcionales</td><td>Datos de exoneración, si aplica.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">Para ver los totales <strong>sin emitir</strong>, usá <span class="method method-post">POST</span> <code>/api/v1/documents/preview</code> con el mismo cuerpo. No genera consecutivo ni envía nada a Hacienda.</div>
+
+      <h3>Tipos de comprobante (<code>documentType</code>)</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Valor</th><th>Comprobante</th></tr></thead>
+          <tbody>
+            <tr><td>FE</td><td>Factura electrónica</td></tr>
+            <tr><td>TE</td><td>Tiquete electrónico</td></tr>
+            <tr><td>NC</td><td>Nota de crédito</td></tr>
+            <tr><td>ND</td><td>Nota de débito</td></tr>
+            <tr><td>FEC</td><td>Factura electrónica de compra</td></tr>
+            <tr><td>FEE</td><td>Factura electrónica de exportación</td></tr>
+            <tr><td>REP</td><td>Recibo electrónico de pago</td></tr>
+            <tr><td>CFE</td><td>Confirmación</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Otros valores aceptados</h3>
+      <p><strong>condicionVenta:</strong> <code>Contado</code>, <code>Credito</code>, <code>Consignacion</code>, <code>Apartado</code>, <code>ArrendamientoOpcionCompra</code>, <code>ArrendamientoFuncionFinanciera</code>, <code>CobroFavorTerceros</code>, <code>ServiciosPrestadosEstado</code>, <code>ServiciosPrestadosEstadoCredito</code>.</p>
+      <p><strong>medioPago:</strong> <code>Efectivo</code>, <code>Tarjeta</code>, <code>Cheque</code>, <code>TransferenciaDeposito</code>, <code>RecaudadoTerceros</code>, <code>SINPEMovil</code>, <code>PlataformaDigital</code>, <code>OtrosMediosElectronicos</code>.</p>
+      <p><strong>codigoMoneda:</strong> <code>CRC</code>, <code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>MXN</code>.</p>
+
+      <h3>Tarifas de IVA (<code>codigoTarifa</code>)</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Valor</th><th>Equivale a</th></tr></thead>
+          <tbody>
+            <tr><td>NoSujeto</td><td>No sujeto a IVA</td></tr>
+            <tr><td>Exento</td><td>Exento (0 %)</td></tr>
+            <tr><td>TarifaReducida1</td><td>1 %</td></tr>
+            <tr><td>TarifaReducida2</td><td>2 %</td></tr>
+            <tr><td>TarifaReducida4</td><td>4 %</td></tr>
+            <tr><td>Transitorio0</td><td>Transitorio 0 %</td></tr>
+            <tr><td>Transitorio4</td><td>Transitorio 4 %</td></tr>
+            <tr><td>Transitorio8</td><td>Transitorio 8 %</td></tr>
+            <tr><td>General</td><td>13 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Notas de crédito y débito</h3>
+      <p>Para anular o corregir un comprobante, emití una <code>NC</code> o una <code>ND</code> e incluí la referencia al original:</p>
+      <pre><code>"references": [
+  {
+    "tipoDocReferencia": "01",
+    "numeroReferencia": "CLAVE-DE-50-DIGITOS-DEL-ORIGINAL",
+    "fechaReferencia": "2026-12-01T10:30:00",
+    "codigoReferencia": "01",
+    "razon": "Anulación por error en el precio",
+    "originalDocumentId": "ID-DEL-DOCUMENTO-ORIGINAL"
+  }
+]</code></pre>
+      <ul>
+        <li><code>codigoReferencia</code>: <code>01</code> anula el documento, <code>02</code> lo corrige.</li>
+        <li><code>numeroReferencia</code> es la clave de 50 dígitos del comprobante original.</li>
+      </ul>
+      <p>Para ver las notas de crédito de un documento: <span class="method method-get">GET</span> <code>/api/v1/documents/{id}/credit-notes</code>.</p>
+
+      <h3>Reintentos seguros con <code>idempotencyKey</code></h3>
+      <p>Si tu sistema pierde la conexión justo después de enviar, no sabe si el comprobante se emitió. Mandá siempre un <code>idempotencyKey</code> único por factura (un UUID funciona bien). Si repetís la petición con la misma clave, FacturaCore devuelve el documento que ya existe en lugar de emitir otro.</p>
+
+      <h3>Respuesta</h3>
+      <pre><code>{
+  "id": "0b1c0e55-9d52-4f0e-8f55-2a3c9e5f7a10",
+  "clave": "50601122600310123456700100001010000000001100000001",
+  "consecutivo": "00100001010000000001",
+  "documentType": "FE",
+  "status": "Signed",
+  "fechaEmision": "2026-12-15T17:42:10Z",
+  "companyId": "…",
+  "clientId": "…",
+  "clientName": "Cliente de ejemplo S.A.",
+  "codigoMoneda": "CRC",
+  "totalComprobante": 56500.00,
+  "xmlSignedUrl": "…",
+  "pdfUrl": null,
+  "mensajeHacienda": null,
+  "createdAt": "2026-12-15T17:42:10Z"
+}</code></pre>
+      <div class="callout">Guardá el <code>id</code> y la <code>clave</code> en tu sistema. El <code>id</code> te sirve para consultar el estado y descargar archivos. El estado inmediatamente después de emitir puede variar; el ejemplo es ilustrativo.</div>
+    </section>
+
+    <!-- 5. Estados -->
+    <section class="docs-section" id="estados">
+      <h2>5. Estados de un comprobante</h2>
+      <p>La emisión es asíncrona. Justo después de emitir, el estado normalmente todavía no es definitivo.</p>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Estado</th><th>Significado</th></tr></thead>
+          <tbody>
+            <tr><td>Draft</td><td>Creado, aún sin procesar.</td></tr>
+            <tr><td>Validated</td><td>Pasó las validaciones.</td></tr>
+            <tr><td>Signed</td><td>XML firmado.</td></tr>
+            <tr><td>Sent</td><td>Enviado a Hacienda, esperando su respuesta.</td></tr>
+            <tr><td>Accepted</td><td>Hacienda lo aceptó.</td></tr>
+            <tr><td>PartiallyAccepted</td><td>Hacienda lo aceptó parcialmente.</td></tr>
+            <tr><td>Rejected</td><td>Hacienda lo rechazó. El detalle viene en <code>mensajeHacienda</code>.</td></tr>
+            <tr><td>PendingRetry</td><td>No se pudo enviar. FacturaCore reintenta automáticamente.</td></tr>
+            <tr><td>Voided</td><td>Anulado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los estados finales son <code>Accepted</code>, <code>PartiallyAccepted</code>, <code>Rejected</code> y <code>Voided</code>. Mientras el comprobante esté en <code>Sent</code> o <code>PendingRetry</code>, consultalo cada pocos segundos o usá un webhook.</p>
+    </section>
+
+    <!-- 6. Consultar y descargar -->
+    <section class="docs-section" id="consultar">
+      <h2>6. Consultar y descargar</h2>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Método</th><th>Ruta</th><th>Para qué</th></tr></thead>
+          <tbody>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents</code></td><td>Listar comprobantes (paginado y filtrable).</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents/{id}</code></td><td>Detalle completo: totales, líneas y estado.</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents/validate?clave={clave}</code></td><td>Buscar por clave de 50 dígitos.</td></tr>
+            <tr><td><span class="method method-post">POST</span></td><td><code>/api/v1/documents/{id}/query-hacienda</code></td><td>Pedir a Hacienda el estado actual.</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents/{id}/xml</code></td><td>XML firmado (<code>application/xml</code>).</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents/{id}/xml-respuesta</code></td><td>XML de respuesta de Hacienda. <code>404</code> hasta que Hacienda responda.</td></tr>
+            <tr><td><span class="method method-get">GET</span></td><td><code>/api/v1/documents/{id}/pdf</code></td><td>Representación gráfica en PDF.</td></tr>
+            <tr><td><span class="method method-post">POST</span></td><td><code>/api/v1/documents/{id}/send-email</code></td><td>Reenviar el comprobante al cliente.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre><code># Descargar el PDF de un comprobante
+curl -H "X-Api-Key: $KEY" \
+  https://api.facturacore.dedyn.io/api/v1/documents/ID/pdf \
+  -o factura.pdf</code></pre>
+    </section>
+
+    <!-- 7. Webhooks -->
+    <section class="docs-section" id="webhooks">
+      <h2>7. Webhooks</h2>
+      <p>En lugar de consultar el estado repetidamente, FacturaCore puede avisarle a tu sistema. Los webhooks los configura un <strong>administrador con sesión de usuario</strong> (no con API key) y requieren un plan que los incluya.</p>
+
+      <h3>Registrar un webhook</h3>
+      <p><span class="method method-post">POST</span> <code>/api/v1/webhooks</code></p>
+      <pre><code>{
+  "url": "https://tu-sistema.cr/hooks/facturacore",
+  "secret": "un-secreto-largo-y-aleatorio",
+  "events": "document.emitted"
+}</code></pre>
+      <p>La URL debe ser pública y usar HTTPS.</p>
+
+      <h3>Payload del evento</h3>
+      <pre><code>{
+  "eventId": "…",
+  "eventType": "document.emitted",
+  "tenantId": "…",
+  "documentId": "…",
+  "clave": "…",
+  "consecutivo": "…",
+  "documentType": "FE",
+  "status": "Accepted",
+  "totalComprobante": 56500.00,
+  "codigoMoneda": "CRC",
+  "mensajeHacienda": null,
+  "xmlSignedUrl": "…",
+  "xmlResponseUrl": "…",
+  "pdfUrl": "…",
+  "timestamp": "2026-12-15T17:42:15Z"
+}</code></pre>
+
+      <h3>Encabezados de cada entrega</h3>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Encabezado</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr><td>X-FacturaCore-Event-Id</td><td>Identificador único del evento.</td></tr>
+            <tr><td>X-FacturaCore-Event-Type</td><td>Tipo de evento.</td></tr>
+            <tr><td>X-FacturaCore-Timestamp</td><td>Momento del envío (segundos Unix).</td></tr>
+            <tr><td>X-FacturaCore-Signature</td><td>Firma HMAC-SHA256 en hexadecimal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Verificar la firma</h3>
+      <p>Antes de confiar en un webhook, comprobá que lo envió FacturaCore. La firma es el HMAC-SHA256 de <code>"{timestamp}.{cuerpo}"</code> usando tu <code>secret</code>:</p>
+      <pre><code>import hmac, hashlib
+
+def firma_valida(secret: str, timestamp: str, cuerpo_crudo: bytes, firma_recibida: str) -> bool:
+    mensaje = timestamp.encode() + b"." + cuerpo_crudo
+    esperada = hmac.new(secret.encode(), mensaje, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(esperada, firma_recibida)</code></pre>
+      <div class="callout">Usá el cuerpo <strong>tal como llegó</strong>, sin volver a serializarlo. También conviene rechazar eventos con un <code>timestamp</code> muy viejo.</div>
+
+      <h3>Reintentos</h3>
+      <p>Respondé con un código <code>2xx</code> para confirmar la entrega. Si tu servidor falla, FacturaCore reintenta hasta 5 veces: esperando 30 segundos, 2 minutos, 8 minutos y 30 minutos entre intentos. Pasado el último intento, la entrega queda marcada como fallida y no se reintenta más.</p>
+      <div class="callout callout-warn">Como puede haber reintentos, usá el <code>eventId</code> para ignorar eventos que ya procesaste.</div>
+    </section>
+
+    <!-- 8. Errores -->
+    <section class="docs-section" id="errores">
+      <h2>8. Errores</h2>
+      <p>Los errores usan el formato <code>application/problem+json</code>:</p>
+      <pre><code>{
+  "type": "https://httpstatuses.io/403",
+  "title": "Función no incluida en el plan",
+  "status": 403,
+  "detail": "La función 'api_access' no está incluida en el plan activo.",
+  "code": "FEATURE_NOT_INCLUDED",
+  "traceId": "0HN7…"
+}</code></pre>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Código</th><th>Cuándo ocurre</th></tr></thead>
+          <tbody>
+            <tr><td>400</td><td>Datos inválidos o la operación no se puede realizar. Revisá <code>detail</code>.</td></tr>
+            <tr><td>401</td><td>La API key falta, es incorrecta, expiró o fue revocada.</td></tr>
+            <tr><td>403</td><td>La key no tiene permiso, o el plan no incluye la función, o la suscripción está inactiva.</td></tr>
+            <tr><td>404</td><td>El recurso no existe en tu cuenta.</td></tr>
+            <tr><td>409</td><td>Superaste una cuota del plan (por ejemplo, el máximo de documentos del período).</td></tr>
+            <tr><td>429</td><td>Demasiadas peticiones. Esperá un minuto y reintentá.</td></tr>
+            <tr><td>500</td><td>Error nuestro. Si persiste, escribinos con el <code>traceId</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout-warn">
+        <strong>Límite de peticiones:</strong> 300 peticiones por minuto. Al superarlo recibís <code>429</code>. Para cargas grandes, repartí las emisiones en el tiempo.
+      </div>
+    </section>
+
+    <!-- 9. Ambientes -->
+    <section class="docs-section" id="ambientes">
+      <h2>9. Ambientes</h2>
+      <p>Cada empresa trabaja contra el ambiente de Hacienda que tenga configurado: <strong>Sandbox</strong> (pruebas) o <strong>Producción</strong>. Las empresas nuevas empiezan en Sandbox.</p>
+      <div class="callout">Los comprobantes de Sandbox no tienen validez tributaria. Probá primero ahí y cambiá a Producción cuando tu integración esté lista.</div>
+    </section>
+
+    <!-- 10. Checklist -->
+    <section class="docs-section" id="checklist">
+      <h2>10. Checklist de integración</h2>
+      <ol class="checklist">
+        <li>Tu empresa tiene credenciales ATV y certificado <code>.p12</code> cargados, en Sandbox.</li>
+        <li>Creaste una API key y la guardaste como secreto.</li>
+        <li>Obtuviste el <code>companyId</code> y el <code>branchId</code> con <code>GET /companies</code> y <code>GET /companies/{id}/branches</code>.</li>
+        <li>Probaste <code>POST /documents/preview</code> y los totales coinciden con los de tu sistema.</li>
+        <li>Emitís con <code>idempotencyKey</code> único por factura.</li>
+        <li>Guardás el <code>id</code> y la <code>clave</code> de cada comprobante.</li>
+        <li>Consultás el estado hasta llegar a un estado final, o recibís webhooks y verificás su firma.</li>
+        <li>Descargás el XML firmado y el PDF cuando los necesités.</li>
+        <li>Manejás <code>401</code>, <code>403</code>, <code>409</code> y <code>429</code> sin perder facturas.</li>
+        <li>Cambiás la empresa a Producción.</li>
+      </ol>
+    </section>
+
+  </div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a href="/" class="brand"><span>Factura<b>Core</b></span></a>
+    <p class="foot-copy">© 2026 FacturaCore · Comprobantes electrónicos v4.4 · Costa Rica</p>
+    <ul class="foot-links">
+      <li><a href="/legal/privacidad">Privacidad</a></li>
+      <li><a href="/legal/terminos">Términos</a></li>
+      <li><a href="/legal/pagos">Pagos</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+      <li><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/assets/site.js" defer></script>
+<script>
+// Highlight active sidebar link on scroll
+(function(){
+  const links = document.querySelectorAll('.docs-sidebar a');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href')));
+  function update(){
+    const y = window.scrollY + 100;
+    let active = sections[0];
+    for(const s of sections){ if(s && s.offsetTop <= y) active = s; }
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+active?.id));
+  }
+  window.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>

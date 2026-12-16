@@ -25,6 +25,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#funciones">Funciones</a></li>
         <li><a href="#planes">Planes</a></li>
+        <li><a href="/docs">Docs</a></li>
         <li><a href="#contacto">Contacto</a></li>
         <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
       </ul>
@@ -241,6 +242,32 @@
       </ul>
     </div>
     <p class="plans-note">En el plan Contador, el historial y los reportes se llevan por empresa. Los comprobantes no utilizados no se acumulan al mes siguiente. Consultá el detalle de cobros, cancelación y reembolsos en la <a href="/legal/pagos">Política de Pagos</a>.</p>
+  </div>
+</section>
+
+<!-- API -->
+<section class="section" id="api">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">API</p>
+      <h2 class="title">Integrá tu sistema.</h2>
+      <p class="lede">Si ya tenés un ERP, punto de venta o sistema propio, podés emitir comprobantes directamente desde ahí con la API REST de FacturaCore.</p>
+    </div>
+    <div class="api-props">
+      <div class="api-prop">
+        <p class="api-prop-name">Autenticación por API key</p>
+        <p>Creá una key desde Configuración y usala en el encabezado <code>X-Api-Key</code>. Sin OAuth ni flujos de login.</p>
+      </div>
+      <div class="api-prop">
+        <p class="api-prop-name">Emisión asíncrona con webhooks</p>
+        <p>Tu sistema emite y recibe el resultado cuando Hacienda responde. Configurá un webhook para evitar consultas periódicas.</p>
+      </div>
+      <div class="api-prop">
+        <p class="api-prop-name">XML, PDF y estado en un solo lugar</p>
+        <p>Descargá el XML firmado y el PDF, consultá el estado de cada comprobante y gestioná notas de crédito desde los mismos endpoints.</p>
+      </div>
+    </div>
+    <a href="/docs" class="btn btn-primary" style="margin-top:32px">Ver documentación →</a>
   </div>
 </section>
 
