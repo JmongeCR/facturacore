@@ -121,7 +121,7 @@
         <div class="feature-text">
           <p class="eyebrow">Comprobantes</p>
           <h3>Creá y enviá tus comprobantes.</h3>
-          <p>Seleccioná el tipo de comprobante, completá los datos y el sistema firma y envía a Hacienda automáticamente. Descargá el XML o compartilo con el cliente desde el mismo lugar.</p>
+          <p>Seleccioná el tipo de comprobante, completá los datos y el sistema firma y envía a Hacienda automáticamente. Descargá el XML o compartilo con el cliente desde el mismo lugar. Productos y servicios con importación desde Excel.</p>
         </div>
         <div class="feature-art" aria-hidden="true">
           <div class="panel">
@@ -159,6 +159,30 @@
               <div class="kv"><dt>Notas de crédito</dt><dd>1</dd></div>
             </dl>
           </div>
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div class="feature-text">
+          <p class="eyebrow">Inventario</p>
+          <h3>Controlá tu stock.</h3>
+          <p>Existencias por sucursal con alertas de mínimos. Documentos de movimiento numerados: entradas, salidas, ajustes y traslados. Proveedores, órdenes de compra y carga de la factura de compra desde su XML. Incluido en los planes Negocio y Contador.</p>
+        </div>
+        <div class="feature-art" aria-hidden="true">
+          <div class="panel">
+            <div class="panel-head">Inventario · Sucursal Central <span class="chip">↓ Excel</span></div>
+            <dl>
+              <div class="kv lead"><dt>Café molido 500 g</dt><dd>142 u.</dd></div>
+              <div class="kv"><dt>Azúcar blanca 1 kg</dt><dd>87 u.</dd></div>
+              <div class="kv"><dt style="color:var(--red)">⚠ Leche entera 1 L</dt><dd style="color:var(--red)">8 u.</dd></div>
+              <div class="kv"><dt>Aceite vegetal 750 ml</dt><dd>34 u.</dd></div>
+            </dl>
+          </div>
+          <ol class="track">
+            <li>Entrada</li>
+            <li>Ajuste</li>
+            <li class="now">Traslado</li>
+          </ol>
         </div>
       </article>
 
@@ -200,6 +224,7 @@
         <p class="plan-tax">₡4.407 con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>1</dd></div>
+          <div><dt>Sucursales</dt><dd>1</dd></div>
           <div><dt>Usuarios</dt><dd>1</dd></div>
           <div><dt>Comprobantes</dt><dd>50 por mes</dd></div>
         </dl>
@@ -212,9 +237,14 @@
         <p class="plan-tax">₡8.927 con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>1</dd></div>
+          <div><dt>Sucursales</dt><dd>3</dd></div>
           <div><dt>Usuarios</dt><dd>Hasta 3</dd></div>
           <div><dt>Comprobantes</dt><dd>250 por mes</dd></div>
         </dl>
+        <ul class="plan-extras">
+          <li>Inventario</li>
+          <li>API REST</li>
+        </ul>
         <a href="/demo" class="btn btn-outline">Solicitar demo →</a>
       </article>
       <article class="plan">
@@ -224,9 +254,16 @@
         <p class="plan-tax">₡22.487 con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>Hasta 5</dd></div>
+          <div><dt>Sucursales</dt><dd>10</dd></div>
           <div><dt>Usuarios</dt><dd>5</dd></div>
           <div><dt>Comprobantes</dt><dd>1.000 por mes <small>compartidos entre las empresas</small></dd></div>
         </dl>
+        <ul class="plan-extras">
+          <li>Inventario</li>
+          <li>API REST</li>
+          <li>Webhooks</li>
+          <li>Multiempresa</li>
+        </ul>
         <a href="/demo" class="btn btn-outline">Solicitar demo →</a>
       </article>
     </div>
@@ -251,7 +288,7 @@
     <div class="section-head">
       <p class="eyebrow">API</p>
       <h2 class="title">Integrá tu sistema.</h2>
-      <p class="lede">Si ya tenés un ERP, punto de venta o sistema propio, podés emitir comprobantes directamente desde ahí con la API REST de FacturaCore.</p>
+      <p class="lede">Si ya tenés un ERP, punto de venta o sistema propio, podés emitir comprobantes directamente desde ahí con la API REST de FacturaCore. Disponible en los planes Negocio y Contador; webhooks solo en Contador.</p>
     </div>
     <div class="api-props">
       <div class="api-prop">
