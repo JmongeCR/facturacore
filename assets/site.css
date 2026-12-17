@@ -193,6 +193,10 @@ a{color:var(--blue)}
 .plan-extras{list-style:none;margin:-10px 0 24px;display:flex;flex-direction:column;gap:6px}
 .plan-extras li{font-size:.875rem;color:var(--ink-2);padding-left:18px;position:relative}
 .plan-extras li::before{content:'✓';position:absolute;left:0;color:var(--blue);font-weight:700}
+.plan-addon{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:-8px 0 20px;padding:10px 12px;background:var(--tint);border-radius:8px;font-size:.875rem}
+.plan-addon span{color:var(--ink-2)}
+.plan-addon strong{font-family:var(--mono);font-weight:600;color:var(--blue);white-space:nowrap;font-size:.9375rem}
+.plan-addon strong small{font-family:var(--sans);font-weight:400;font-size:.75rem;color:var(--ink-3)}
 .plan .btn{margin-top:auto}
 .includes{margin-top:20px;padding:24px 28px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
 .includes h3{font-size:.9375rem;font-weight:600}
