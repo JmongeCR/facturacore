@@ -189,7 +189,13 @@ section[id],[id].anchor{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .flow em{font-style:normal;padding:3px 8px;border-radius:99px;background:var(--tint);color:var(--blue-d);white-space:nowrap}
 .flow em:last-child{background:var(--blue);color:#fff}
 
-/* ── Soluciones ── */
+.mods.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mods.four .mod{padding:24px}
+.mods.four .mod ul{grid-template-columns:1fr 1fr;gap:6px 20px}
+.aviso{margin-top:auto;padding:9px 12px;border-radius:8px;background:var(--amber-bg);color:#5C3800;font-size:.8125rem;line-height:1.45}
+.mod ul + .aviso{margin-top:14px}
+
+/* ── Soluciones (bloque heredado, sin uso en la landing) ── */
 .sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .sol-card{padding:24px;background:var(--wash);border:1px solid var(--line);border-radius:var(--r)}
 .sol-card h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
@@ -374,7 +380,8 @@ section[id],[id].anchor{scroll-margin-top:calc(var(--nav-h) + 8px)}
   .nav-only-mobile .is-off em{font-style:normal;font-family:var(--mono);font-size:.6875rem}
 }
 @media(max-width:640px){
-  .mods{grid-template-columns:minmax(0,1fr)}
+  .mods,.mods.four{grid-template-columns:minmax(0,1fr)}
+  .mods.four .mod ul{grid-template-columns:1fr}
   .acct-list{grid-template-columns:1fr}
   .app-body{grid-template-columns:minmax(0,1fr)}
   .app-side{display:none}

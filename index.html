@@ -49,7 +49,7 @@
     <nav aria-label="Principal">
       <ul class="nav-links" id="nav-links">
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
         <li><a href="/docs">Documentación API</a></li>
         <li><a href="/#contacto">Contacto</a></li>
@@ -148,162 +148,70 @@
 
 <!-- Funcionalidades -->
 <section class="section" id="funciones">
+  <span id="soluciones"></span>
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Funcionalidades</p>
-      <h2 class="title">Ocho módulos, una sola plataforma.</h2>
-      <p class="legend"><span><span class="badge">Disponible</span></span><span><span class="badge part">Parcial</span> parte ya funciona</span><span><span class="badge soon">Próximamente</span> aún no publicado</span></p>
+      <h2 class="title">Todo lo que tu negocio necesita, en una sola plataforma.</h2>
     </div>
 
-    <div class="mods">
+    <div class="mods four">
 
       <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><span class="badge">Disponible</span></div>
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-receipt"/></svg></span></div>
         <h3>Facturación electrónica</h3>
-        <p>Facturas, tiquetes, notas de crédito y de débito desde el navegador.</p>
+        <p>Emití, recibí y reportá desde el navegador, con envío automático a Hacienda.</p>
         <ul>
-          <li>Firma y envío a Hacienda automáticos</li>
+          <li>Emisión de comprobantes</li>
+          <li>Clientes y productos, con importación desde Excel</li>
+          <li>Comprobantes emitidos y recibidos</li>
+          <li>Reportes de ventas e IVA, con exportación a Excel</li>
           <li>Descarga de XML y PDF</li>
-          <li>Seguimiento del estado de cada comprobante</li>
         </ul>
-        <div class="mod-vis" aria-hidden="true"><div class="flow"><em>Firmado</em><i></i><em>Enviado</em><i></i><em>Aceptado</em></div></div>
+        <p class="aviso">Confirmación de comprobantes recibidos (Mensaje Receptor): próximamente.</p>
       </article>
 
       <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-users"/></svg></span><span class="badge">Disponible</span></div>
-        <h3>Clientes y productos</h3>
-        <p>Un catálogo ordenado para emitir en segundos.</p>
-        <ul>
-          <li>Clientes y productos reutilizables</li>
-          <li>Importación del catálogo desde Excel</li>
-          <li>Impuestos calculados al emitir</li>
-        </ul>
-      </article>
-
-      <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-box"/></svg></span><span class="badge">Disponible</span></div>
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-box"/></svg></span><span class="badge part">Complemento</span></div>
         <h3>Inventario</h3>
-        <p>Complemento independiente para controlar tus existencias.</p>
+        <p>Controlá existencias, compras y costos por sucursal.</p>
         <ul>
-          <li>Existencias por sucursal con alerta de mínimo</li>
-          <li>Entradas, salidas, ajustes y traslados</li>
-          <li>Compras desde el XML del proveedor</li>
-        </ul>
-        <div class="mod-vis" aria-hidden="true"><div class="mini"><div><span>Café molido 500 g</span><b>142 u.</b></div><div class="low"><span>Leche entera 1 L</span><b>8 u.</b></div></div></div>
-      </article>
-
-      <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-inbox"/></svg></span><span class="badge part">Parcial</span></div>
-        <h3>Comprobantes recibidos</h3>
-        <p>Consultá y validá los comprobantes que te emiten tus proveedores.</p>
-        <ul>
-          <li>Validación por clave de 50 dígitos</li>
-          <li>Carga de XML recibidos</li>
-          <li>La confirmación ante Hacienda aún no está disponible</li>
+          <li>Control de existencias</li>
+          <li>Movimientos y traslados</li>
+          <li>Proveedores y compras</li>
+          <li>Costos y valoración</li>
+          <li>Alertas de existencias mínimas</li>
+          <li>Importación de XML</li>
         </ul>
       </article>
 
-      <article class="mod">
+      <article class="mod" id="contadores">
         <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-briefcase"/></svg></span><span class="badge soon">Próximamente</span></div>
         <h3>Portal de contadores</h3>
-        <p>Una cuenta para consultar a tus clientes, con su autorización.</p>
+        <p>Una sola cuenta para consultar a tus clientes, con su autorización.</p>
         <ul>
-          <li>Acceso por invitación</li>
-          <li>Consulta de comprobantes y reportes</li>
-          <li>Descarga de XML y PDF</li>
-        </ul>
-      </article>
-
-      <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-chart"/></svg></span><span class="badge">Disponible</span></div>
-        <h3>Reportes</h3>
-        <p>Ventas e IVA al día, sin armar hojas de cálculo.</p>
-        <ul>
-          <li>Desglose mensual de ventas e IVA</li>
-          <li>Filtro por tipo de documento</li>
-          <li>Exportación a Excel</li>
-        </ul>
-        <div class="mod-vis" aria-hidden="true"><div class="mini"><div><span>Total ventas</span><b>₡845.000</b></div><div class="ok"><span>IVA cobrado (13 %)</span><b>₡109.850</b></div></div></div>
-      </article>
-
-      <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-building"/></svg></span><span class="badge">Disponible</span></div>
-        <h3>Gestión multiempresa</h3>
-        <p>Varias razones sociales desde una misma sesión (plan Contador).</p>
-        <ul>
-          <li>Hasta 5 empresas por cuenta</li>
-          <li>Configuración, historial y reportes por empresa</li>
-          <li>Sin cambiar de usuario</li>
-        </ul>
-      </article>
-
-      <article class="mod">
-        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-plug"/></svg></span><span class="badge">Disponible</span></div>
-        <h3>API y webhooks</h3>
-        <p>Emití desde tu ERP o punto de venta (planes Negocio y Contador).</p>
-        <ul>
-          <li>API REST con autenticación por API key</li>
-          <li>Webhooks en el plan Contador</li>
-          <li><a href="/docs">Documentación pública</a></li>
-        </ul>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- Soluciones -->
-<section class="section alt" id="soluciones">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Soluciones</p>
-      <h2 class="title">Según cómo trabajás.</h2>
-    </div>
-
-    <div class="sol">
-      <article class="sol-card">
-        <h3>Negocios</h3>
-        <p>Emití comprobantes, controlá tu inventario y revisá tus ventas e IVA desde un solo lugar. Empezá con Esencial o Negocio.</p>
-        <a class="more" href="#planes">Ver planes →</a>
-      </article>
-      <article class="sol-card">
-        <h3>Contadores y despachos</h3>
-        <p>Administrá varias empresas con el plan Contador, o consultá la información de tus clientes con acceso autorizado.</p>
-        <a class="more" href="#contadores">Cómo funciona →</a>
-      </article>
-      <article class="sol-card">
-        <h3>Sistemas propios</h3>
-        <p>Conectá tu ERP o punto de venta con la API REST y recibí el estado de cada comprobante por webhook.</p>
-        <a class="more" href="#api">Ver la API →</a>
-      </article>
-    </div>
-
-    <div class="acct" id="contadores">
-      <div>
-        <p class="eyebrow">Para contadores</p>
-        <span class="badge soon" style="margin-left:8px">Próximamente</span>
-        <h3>Una cuenta para consultar a todos tus clientes.</h3>
-        <p>El portal de contadores permite acceder a la información de cada empresa que te autorice, sin pedir credenciales ni archivos por correo.</p>
-        <ul class="acct-list">
-          <li>Una sola cuenta para diferentes clientes</li>
-          <li>Acceso por invitación y autorización</li>
+          <li>Cartera de clientes</li>
+          <li>Accesos autorizados</li>
           <li>Consulta de comprobantes</li>
           <li>Reportes por empresa y moneda</li>
-          <li>Descarga de XML y PDF</li>
-          <li>Información separada entre clientes</li>
-          <li>Acceso de consulta según permisos</li>
+          <li>Descarga de documentos</li>
         </ul>
-        <p class="acct-note"><strong>No es lo mismo que el plan Contador.</strong> El plan Contador (₡19.900 + IVA/mes) sirve para emitir por cuenta de hasta 5 empresas. El portal de contadores es el acceso de un contador externo a las cuentas de sus clientes. Aún no está publicado y no tiene precio definido.</p>
-      </div>
-      <div class="acct-panel" aria-hidden="true">
-        <header>Mis clientes <span class="badge soon">Ilustrativo</span></header>
+        <p class="aviso">No es el plan Contador: ese plan permite emitir por cuenta de hasta 5 empresas. El portal aún no está publicado ni tiene precio definido.</p>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-building"/></svg></span></div>
+        <h3>Gestión empresarial</h3>
+        <p>Administrá tu operación y tu equipo en un solo lugar.</p>
         <ul>
-          <li>Empresa A · CRC <span>Autorizado</span></li>
-          <li>Empresa B · CRC / USD <span>Autorizado</span></li>
-          <li>Empresa C <span>Invitación enviada</span></li>
+          <li>Multiempresa y sucursales</li>
+          <li>Usuarios, roles y permisos</li>
+          <li>Indicadores comerciales</li>
+          <li>Configuración y personalización</li>
+          <li>Plan y consumo</li>
         </ul>
-        <p class="cap">Vista conceptual · no es una captura del sistema</p>
-      </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -406,12 +314,13 @@
 
 <!-- API -->
 <section class="section alt" id="api">
+  <span id="integraciones"></span>
   <div class="wrap api">
     <div>
-      <p class="eyebrow">Documentación API</p>
-      <h2 class="title">Integrá tu sistema.</h2>
-      <p class="lede">Emití comprobantes desde tu ERP, punto de venta o sistema propio con la API REST. Autenticación por API key, respuesta asíncrona y webhooks. Disponible en Negocio y Contador.</p>
-      <a href="/docs" class="btn btn-primary">Ver documentación</a>
+      <p class="eyebrow">Integraciones</p>
+      <h2 class="title">API REST y webhooks.</h2>
+      <p class="lede">Emití comprobantes desde tu ERP, punto de venta o sistema propio con la API REST. Autenticación por API key y respuesta asíncrona. API REST en Negocio y Contador; webhooks en Contador.</p>
+      <a href="/docs" class="btn btn-primary">Ver documentación de la API</a>
     </div>
     <div>
       <pre class="code" aria-label="Ejemplo de consulta a la API"><span class="c"># Listar comprobantes</span>
@@ -475,7 +384,7 @@ curl -H <span class="k">"X-Api-Key: TU_KEY"</span> \
       <h2>Producto</h2>
       <ul>
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
         <li><a href="/docs">Documentación API</a></li>
       </ul>
