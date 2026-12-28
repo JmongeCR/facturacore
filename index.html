@@ -3,217 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FacturaCore · Facturación electrónica para Costa Rica</title>
-<meta name="description" content="Creá y enviá facturas, tiquetes y notas de crédito a Hacienda desde tu navegador. Planes mensuales desde ₡3.900 + IVA.">
-<meta property="og:title" content="FacturaCore · Facturación electrónica para Costa Rica">
-<meta property="og:description" content="Creá y enviá facturas, tiquetes y notas de crédito a Hacienda desde tu navegador.">
+<title>FacturaCore · Facturación electrónica e inventario para Costa Rica</title>
+<meta name="description" content="Comprobantes electrónicos, clientes, productos, inventario y reportes en una sola plataforma pensada para Costa Rica. Planes desde ₡3.900 + IVA al mes.">
+<link rel="canonical" href="https://facturacore.vercel.app/">
+<meta property="og:site_name" content="FacturaCore">
+<meta property="og:locale" content="es_CR">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1E3A5F">
+<meta property="og:url" content="https://facturacore.vercel.app/">
+<meta property="og:title" content="FacturaCore · Facturación electrónica e inventario para Costa Rica">
+<meta property="og:description" content="Administrá tus comprobantes electrónicos, clientes, productos, inventario y reportes desde una sola plataforma diseñada para Costa Rica.">
+<meta property="og:image" content="https://facturacore.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FacturaCore: tu facturación, tu inventario, tu negocio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#065F46">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preload" href="/assets/fonts/ibm-plex-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
+<!--chrome:header-->
 <header class="nav">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5v-9zM3 7.5l9 4.5 9-4.5M12 12v9"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 10h5a1 1 0 011 1v10M2 21h20M8 8h2M8 12h2M8 16h2"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v5M16 3v5M6 8h12v3a6 6 0 01-12 0V8zM12 17v4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
   <div class="wrap nav-in">
     <a href="/" class="brand" aria-label="FacturaCore, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E3A5F"/><path d="M9 10h14M9 16h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M13.5 22.5l3 3 6.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00B86E"/><path d="M8 6h16v20l-3-2-3 2-3-2-3 2-4-2V6z" fill="#fff" fill-opacity=".15"/><path d="M8 6h16v20l-3-2-3 2-3-2-3 2-4-2V6z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 11h10M11 15h10M11 19h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
       <span>Factura<b>Core</b></span>
     </a>
     <nav aria-label="Principal">
       <ul class="nav-links" id="nav-links">
-        <li><a href="#funciones">Funciones</a></li>
-        <li><a href="#planes">Planes</a></li>
-        <li><a href="/docs">Docs</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-        <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
+        <li><a href="/#funciones">Funcionalidades</a></li>
+        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#planes">Planes</a></li>
+        <li><a href="/docs">Documentación API</a></li>
+        <li><a href="/#contacto">Contacto</a></li>
+        <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar a Facturación</a></li>
+        <li class="nav-only-mobile"><a href="https://inventory.facturacore.dedyn.io/" target="_blank" rel="noopener">Ingresar a Inventario</a></li>
+        <li class="nav-only-mobile"><span class="is-off">Ingresar a Contadores <em>Próximamente</em></span></li>
       </ul>
     </nav>
     <div class="nav-actions">
-      <a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener" class="nav-login">Ingresar</a>
+      <div class="login" data-login>
+        <button type="button" class="login-btn" aria-haspopup="true" aria-expanded="false" aria-controls="login-menu">Ingresar <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <ul class="login-menu" id="login-menu" hidden>
+          <li><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg><strong>Facturación</strong><small>Emisión y administración</small></a></li>
+          <li><a href="https://inventory.facturacore.dedyn.io/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><strong>Inventario</strong><small>Existencias y movimientos</small></a></li>
+          <li><span class="is-off"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg><strong>Contadores</strong><span class="soon">Próximamente</span><small>Acceso a tus clientes</small></span></li>
+        </ul>
+      </div>
       <a href="/demo" class="btn btn-primary btn-sm">Solicitar demo</a>
       <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="nav-links" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
     </div>
   </div>
 </header>
+<!--/chrome:header-->
 
 <main>
 
 <!-- Inicio -->
 <section class="hero" id="inicio">
-  <div class="wrap hero-head">
-    <p class="eyebrow">🇨🇷 Hecho en Costa Rica</p>
-    <h1>Facturación electrónica <span>para tu negocio.</span></h1>
-    <p class="lede">Creá y enviá facturas, tiquetes y notas de crédito a Hacienda desde tu navegador.</p>
-    <div class="hero-actions">
-      <a href="/demo" class="btn btn-primary">Solicitar demo →</a>
-      <a href="#como-empezar" class="btn btn-outline">Ver cómo funciona</a>
+  <div class="wrap hero-in">
+    <div>
+      <p class="hero-pill"><i></i>Hecho para Costa Rica</p>
+      <h1><span>Tu facturación.</span> <span>Tu inventario.</span> <span>Tu negocio.</span></h1>
+      <p class="lede">Administrá tus comprobantes electrónicos, clientes, productos, inventario y reportes desde una sola plataforma diseñada para Costa Rica.</p>
+      <div class="hero-actions">
+        <a href="/demo" class="btn btn-primary">Solicitar demostración</a>
+        <a href="#planes" class="btn btn-outline">Conocer los planes</a>
+      </div>
+      <ul class="hero-facts">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Sin instalar programas</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Acceso con demostración previa</li>
+      </ul>
     </div>
-  </div>
 
-  <div class="hero-stage">
-    <div class="wrap">
-      <figure>
-        <div class="app">
-          <div class="app-bar">
-            <div class="app-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="app-name">FacturaCore</div>
-          </div>
-          <div class="app-body">
-            <aside class="app-side" aria-hidden="true">
-              <div class="brand"><span>Factura<b>Core</b></span></div>
-              <ul>
-                <li class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/></svg>Inicio</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Documentos</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8"/></svg>Clientes</li>
-                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reportes</li>
-              </ul>
-            </aside>
-            <div class="app-main">
-              <div class="app-head">
-                <h2>Resumen del mes</h2>
-                <span>Noviembre 2026</span>
-              </div>
-              <dl class="stats">
-                <div class="stat"><dt>Emitidos</dt><dd>24</dd></div>
-                <div class="stat"><dt>Aceptados</dt><dd class="is-blue">21</dd></div>
-                <div class="stat"><dt>Pendientes</dt><dd class="is-amber">2</dd></div>
-                <div class="stat"><dt>Rechazados</dt><dd class="is-red">1</dd></div>
-              </dl>
-              <div class="chart-card">
-                <div class="chart-title">Ventas mensuales <span>en colones</span></div>
-                <div class="chart" role="img" aria-label="Gráfico ilustrativo de ventas mensuales de junio a noviembre. Noviembre: 845.000 colones.">
-                  <div class="chart-y" aria-hidden="true"><span>₡1 M</span><span>₡500 mil</span><span>₡0</span></div>
-                  <div class="chart-plot" aria-hidden="true">
-                    <i style="height:52%"></i>
-                    <i style="height:61%"></i>
-                    <i style="height:58%"></i>
-                    <i style="height:70%"></i>
-                    <i style="height:76%"></i>
-                    <i class="now" style="height:84.5%"><b>₡845.000</b></i>
-                  </div>
-                  <div class="chart-x" aria-hidden="true"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+    <figure>
+      <div class="app">
+        <div class="app-bar">
+          <div class="app-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="app-name">FacturaCore · Panel</div>
+        </div>
+        <div class="app-body">
+          <aside class="app-side" aria-hidden="true">
+            <div class="brand"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#00B86E"/><path d="M8 6h16v20l-3-2-3 2-3-2-3 2-4-2V6z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 11h10M11 15h10M11 19h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span>Factura<b>Core</b></span></div>
+            <ul>
+              <li class="on"><svg class="ico"><use href="#i-home"/></svg>Inicio</li>
+              <li><svg class="ico"><use href="#i-receipt"/></svg>Documentos</li>
+              <li><svg class="ico"><use href="#i-users"/></svg>Clientes</li>
+              <li><svg class="ico"><use href="#i-box"/></svg>Inventario</li>
+              <li><svg class="ico"><use href="#i-chart"/></svg>Reportes</li>
+            </ul>
+          </aside>
+          <div class="app-main">
+            <div class="app-head">
+              <h2>Resumen del mes</h2>
+              <span>Noviembre 2026</span>
+            </div>
+            <dl class="stats">
+              <div class="stat"><dt>Emitidos</dt><dd>24</dd></div>
+              <div class="stat"><dt>Aceptados</dt><dd class="is-blue">21</dd></div>
+              <div class="stat"><dt>Pendientes</dt><dd class="is-amber">2</dd></div>
+              <div class="stat"><dt>Rechazados</dt><dd class="is-red">1</dd></div>
+            </dl>
+            <div class="chart-card">
+              <div class="chart-title">Ventas mensuales <span>en colones</span></div>
+              <div class="chart" role="img" aria-label="Gráfico ilustrativo de ventas mensuales de junio a noviembre. Noviembre: 845.000 colones.">
+                <div class="chart-y" aria-hidden="true"><span>₡1 M</span><span>₡0</span></div>
+                <div class="chart-plot" aria-hidden="true">
+                  <i style="height:52%"></i>
+                  <i style="height:61%"></i>
+                  <i style="height:58%"></i>
+                  <i style="height:70%"></i>
+                  <i style="height:76%"></i>
+                  <i class="now" style="height:84.5%"><b>₡845.000</b></i>
                 </div>
+                <div class="chart-x" aria-hidden="true"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
               </div>
             </div>
           </div>
         </div>
-        <figcaption class="stage-caption">Vista ilustrativa · Datos de ejemplo</figcaption>
-      </figure>
+      </div>
+      <figcaption class="stage-caption">Vista ilustrativa del panel · Datos sintéticos de ejemplo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Funcionalidades -->
+<section class="section" id="funciones">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Funcionalidades</p>
+      <h2 class="title">Ocho módulos, una sola plataforma.</h2>
+      <p class="legend"><span><span class="badge">Disponible</span></span><span><span class="badge part">Parcial</span> parte ya funciona</span><span><span class="badge soon">Próximamente</span> aún no publicado</span></p>
+    </div>
+
+    <div class="mods">
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-receipt"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>Facturación electrónica</h3>
+        <p>Facturas, tiquetes, notas de crédito y de débito desde el navegador.</p>
+        <ul>
+          <li>Firma y envío a Hacienda automáticos</li>
+          <li>Descarga de XML y PDF</li>
+          <li>Seguimiento del estado de cada comprobante</li>
+        </ul>
+        <div class="mod-vis" aria-hidden="true"><div class="flow"><em>Firmado</em><i></i><em>Enviado</em><i></i><em>Aceptado</em></div></div>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-users"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>Clientes y productos</h3>
+        <p>Un catálogo ordenado para emitir en segundos.</p>
+        <ul>
+          <li>Clientes y productos reutilizables</li>
+          <li>Importación del catálogo desde Excel</li>
+          <li>Impuestos calculados al emitir</li>
+        </ul>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-box"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>Inventario</h3>
+        <p>Complemento independiente para controlar tus existencias.</p>
+        <ul>
+          <li>Existencias por sucursal con alerta de mínimo</li>
+          <li>Entradas, salidas, ajustes y traslados</li>
+          <li>Compras desde el XML del proveedor</li>
+        </ul>
+        <div class="mod-vis" aria-hidden="true"><div class="mini"><div><span>Café molido 500 g</span><b>142 u.</b></div><div class="low"><span>Leche entera 1 L</span><b>8 u.</b></div></div></div>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-inbox"/></svg></span><span class="badge part">Parcial</span></div>
+        <h3>Comprobantes recibidos</h3>
+        <p>Consultá y validá los comprobantes que te emiten tus proveedores.</p>
+        <ul>
+          <li>Validación por clave de 50 dígitos</li>
+          <li>Carga de XML recibidos</li>
+          <li>La confirmación ante Hacienda aún no está disponible</li>
+        </ul>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-briefcase"/></svg></span><span class="badge soon">Próximamente</span></div>
+        <h3>Portal de contadores</h3>
+        <p>Una cuenta para consultar a tus clientes, con su autorización.</p>
+        <ul>
+          <li>Acceso por invitación</li>
+          <li>Consulta de comprobantes y reportes</li>
+          <li>Descarga de XML y PDF</li>
+        </ul>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-chart"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>Reportes</h3>
+        <p>Ventas e IVA al día, sin armar hojas de cálculo.</p>
+        <ul>
+          <li>Desglose mensual de ventas e IVA</li>
+          <li>Filtro por tipo de documento</li>
+          <li>Exportación a Excel</li>
+        </ul>
+        <div class="mod-vis" aria-hidden="true"><div class="mini"><div><span>Total ventas</span><b>₡845.000</b></div><div class="ok"><span>IVA cobrado (13 %)</span><b>₡109.850</b></div></div></div>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-building"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>Gestión multiempresa</h3>
+        <p>Varias razones sociales desde una misma sesión (plan Contador).</p>
+        <ul>
+          <li>Hasta 5 empresas por cuenta</li>
+          <li>Configuración, historial y reportes por empresa</li>
+          <li>Sin cambiar de usuario</li>
+        </ul>
+      </article>
+
+      <article class="mod">
+        <div class="mod-top"><span class="mod-ico"><svg class="ico"><use href="#i-plug"/></svg></span><span class="badge">Disponible</span></div>
+        <h3>API y webhooks</h3>
+        <p>Emití desde tu ERP o punto de venta (planes Negocio y Contador).</p>
+        <ul>
+          <li>API REST con autenticación por API key</li>
+          <li>Webhooks en el plan Contador</li>
+          <li><a href="/docs">Documentación pública</a></li>
+        </ul>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- Funciones -->
-<section class="section" id="funciones">
+<!-- Soluciones -->
+<section class="section alt" id="soluciones">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Funciones</p>
-      <h2 class="title">Comprobantes, ventas y empresas en un mismo sistema.</h2>
+      <p class="eyebrow">Soluciones</p>
+      <h2 class="title">Según cómo trabajás.</h2>
     </div>
 
-    <div class="features">
-
-      <article class="feature">
-        <div class="feature-text">
-          <p class="eyebrow">Comprobantes</p>
-          <h3>Creá y enviá tus comprobantes.</h3>
-          <p>Seleccioná el tipo de comprobante, completá los datos y el sistema firma y envía a Hacienda automáticamente. Descargá el XML o compartilo con el cliente desde el mismo lugar. El catálogo de productos y servicios se importa desde Excel.</p>
-        </div>
-        <div class="feature-art" aria-hidden="true">
-          <div class="panel">
-            <div class="panel-head">Nuevo comprobante <span class="chip chip-solid">Emitir →</span></div>
-            <dl>
-              <div class="kv"><dt>Tipo</dt><dd class="muted">Factura electrónica</dd></div>
-              <div class="kv"><dt>Cliente</dt><dd class="muted">— seleccionar —</dd></div>
-              <div class="kv"><dt>Subtotal</dt><dd>₡50.000</dd></div>
-              <div class="kv"><dt>IVA (13 %)</dt><dd>₡6.500</dd></div>
-              <div class="kv total"><dt>Total</dt><dd>₡56.500</dd></div>
-            </dl>
-          </div>
-          <ol class="track">
-            <li>Firmado</li>
-            <li>Enviado a Hacienda</li>
-            <li class="now">Aceptado</li>
-          </ol>
-        </div>
+    <div class="sol">
+      <article class="sol-card">
+        <h3>Negocios</h3>
+        <p>Emití comprobantes, controlá tu inventario y revisá tus ventas e IVA desde un solo lugar. Empezá con Esencial o Negocio.</p>
+        <a class="more" href="#planes">Ver planes →</a>
       </article>
-
-      <article class="feature flip">
-        <div class="feature-text">
-          <p class="eyebrow">Reportes</p>
-          <h3>Revisá tus ventas.</h3>
-          <p>Consultá el desglose mensual de ventas e IVA, filtrá por tipo de documento y exportá a Excel cuando lo necesités. Sin instalar nada, desde el navegador.</p>
-        </div>
-        <div class="feature-art" aria-hidden="true">
-          <div class="panel">
-            <div class="panel-head">Reporte de ventas · Nov 2026 <span class="chip">↓ Excel</span></div>
-            <dl>
-              <div class="kv lead"><dt>Total ventas</dt><dd>₡845.000</dd></div>
-              <div class="kv"><dt>IVA cobrado (13 %)</dt><dd>₡109.850</dd></div>
-              <div class="kv"><dt>Facturas emitidas</dt><dd>18</dd></div>
-              <div class="kv"><dt>Tiquetes emitidos</dt><dd>5</dd></div>
-              <div class="kv"><dt>Notas de crédito</dt><dd>1</dd></div>
-            </dl>
-          </div>
-        </div>
+      <article class="sol-card">
+        <h3>Contadores y despachos</h3>
+        <p>Administrá varias empresas con el plan Contador, o consultá la información de tus clientes con acceso autorizado.</p>
+        <a class="more" href="#contadores">Cómo funciona →</a>
       </article>
-
-      <article class="feature flip">
-        <div class="feature-text">
-          <p class="eyebrow">Inventario</p>
-          <h3>Controlá tu stock.</h3>
-          <p>Existencias por sucursal con alerta cuando el stock baja del mínimo. Movimientos numerados: entradas, salidas, ajustes y traslados. Importá la factura de compra directo desde el XML del proveedor. Módulo adicional en Negocio y Contador.</p>
-        </div>
-        <div class="feature-art" aria-hidden="true">
-          <div class="panel">
-            <div class="panel-head">Inventario · Sucursal Central <span class="chip">↓ Excel</span></div>
-            <dl>
-              <div class="kv lead"><dt>Café molido 500 g</dt><dd>142 u.</dd></div>
-              <div class="kv"><dt>Azúcar blanca 1 kg</dt><dd>87 u.</dd></div>
-              <div class="kv"><dt style="color:var(--red)">⚠ Leche entera 1 L</dt><dd style="color:var(--red)">8 u.</dd></div>
-              <div class="kv"><dt>Aceite vegetal 750 ml</dt><dd>34 u.</dd></div>
-            </dl>
-          </div>
-          <ol class="track">
-            <li>Entrada</li>
-            <li>Ajuste</li>
-            <li class="now">Traslado</li>
-          </ol>
-        </div>
+      <article class="sol-card">
+        <h3>Sistemas propios</h3>
+        <p>Conectá tu ERP o punto de venta con la API REST y recibí el estado de cada comprobante por webhook.</p>
+        <a class="more" href="#api">Ver la API →</a>
       </article>
+    </div>
 
-      <article class="feature">
-        <div class="feature-text">
-          <p class="eyebrow">Multiempresa</p>
-          <h3>Administrá tus empresas.</h3>
-          <p>Con el plan Contador, manejás varias razones sociales desde una sola sesión. Cada empresa tiene su propia configuración, historial y reportes, accesibles sin cambiar de cuenta.</p>
-        </div>
-        <div class="feature-art" aria-hidden="true">
-          <div class="panel">
-            <div class="panel-head">Mis empresas <span class="chip">+ Agregar</span></div>
-            <ul class="orgs">
-              <li class="on">Empresa seleccionada <span>En uso</span></li>
-              <li>Empresa 2 <span>Activa</span></li>
-              <li>Empresa 3 <span>Activa</span></li>
-            </ul>
-          </div>
-        </div>
-      </article>
-
+    <div class="acct" id="contadores">
+      <div>
+        <p class="eyebrow">Para contadores</p>
+        <span class="badge soon" style="margin-left:8px">Próximamente</span>
+        <h3>Una cuenta para consultar a todos tus clientes.</h3>
+        <p>El portal de contadores permite acceder a la información de cada empresa que te autorice, sin pedir credenciales ni archivos por correo.</p>
+        <ul class="acct-list">
+          <li>Una sola cuenta para diferentes clientes</li>
+          <li>Acceso por invitación y autorización</li>
+          <li>Consulta de comprobantes</li>
+          <li>Reportes por empresa y moneda</li>
+          <li>Descarga de XML y PDF</li>
+          <li>Información separada entre clientes</li>
+          <li>Acceso de consulta según permisos</li>
+        </ul>
+        <p class="acct-note"><strong>No es lo mismo que el plan Contador.</strong> El plan Contador (₡19.900 + IVA/mes) sirve para emitir por cuenta de hasta 5 empresas. El portal de contadores es el acceso de un contador externo a las cuentas de sus clientes. Aún no está publicado y no tiene precio definido.</p>
+      </div>
+      <div class="acct-panel" aria-hidden="true">
+        <header>Mis clientes <span class="badge soon">Ilustrativo</span></header>
+        <ul>
+          <li>Empresa A · CRC <span>Autorizado</span></li>
+          <li>Empresa B · CRC / USD <span>Autorizado</span></li>
+          <li>Empresa C <span>Invitación enviada</span></li>
+        </ul>
+        <p class="cap">Vista conceptual · no es una captura del sistema</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Planes -->
-<section class="section plans-section" id="planes">
+<section class="section" id="planes">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Planes</p>
-      <h2 class="title">Planes mensuales.</h2>
+      <h2 class="title">Planes mensuales, sin sorpresas.</h2>
+      <p class="lede">Precios en colones. Se muestran sin IVA y con IVA (13 %) incluido.</p>
     </div>
 
     <div class="plans">
@@ -221,57 +322,72 @@
         <h3>Esencial</h3>
         <p class="plan-for">Para una empresa con poca facturación.</p>
         <p class="plan-price"><strong>₡3.900</strong><span>+ IVA / mes</span></p>
-        <p class="plan-tax">₡4.407 con IVA</p>
+        <p class="plan-tax"><b>₡4.407</b> con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>1</dd></div>
           <div><dt>Sucursales</dt><dd>1</dd></div>
           <div><dt>Usuarios</dt><dd>1</dd></div>
           <div><dt>Comprobantes</dt><dd>50 por mes</dd></div>
         </dl>
-        <a href="/demo" class="btn btn-outline">Solicitar demo →</a>
+        <a href="/demo?plan=esencial" class="btn btn-outline">Solicitar demo</a>
       </article>
-      <article class="plan">
+      <article class="plan rec">
+        <span class="plan-flag">Recomendado</span>
         <h3>Negocio</h3>
         <p class="plan-for">Para una empresa con mayor volumen y varios usuarios.</p>
         <p class="plan-price"><strong>₡7.900</strong><span>+ IVA / mes</span></p>
-        <p class="plan-tax">₡8.927 con IVA</p>
+        <p class="plan-tax"><b>₡8.927</b> con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>1</dd></div>
           <div><dt>Sucursales</dt><dd>3</dd></div>
-          <div><dt>Usuarios</dt><dd>Hasta 3</dd></div>
+          <div><dt>Usuarios</dt><dd>3</dd></div>
           <div><dt>Comprobantes</dt><dd>250 por mes</dd></div>
         </dl>
-        <ul class="plan-extras">
-          <li>API REST</li>
-        </ul>
-        <div class="plan-addon">
-          <span>+ Módulo Inventario</span>
-          <strong>₡13.000 <small>+ IVA / mes</small></strong>
-        </div>
-        <a href="/demo" class="btn btn-outline">Solicitar demo →</a>
+        <ul class="plan-extras"><li>API REST</li></ul>
+        <a href="/demo?plan=negocio" class="btn btn-outline">Solicitar demo</a>
       </article>
       <article class="plan">
         <h3>Contador</h3>
         <p class="plan-for">Para administrar la facturación de tus clientes.</p>
         <p class="plan-price"><strong>₡19.900</strong><span>+ IVA / mes</span></p>
-        <p class="plan-tax">₡22.487 con IVA</p>
+        <p class="plan-tax"><b>₡22.487</b> con IVA</p>
         <dl class="plan-specs">
           <div><dt>Empresas</dt><dd>Hasta 5</dd></div>
           <div><dt>Sucursales</dt><dd>10</dd></div>
           <div><dt>Usuarios</dt><dd>5</dd></div>
-          <div><dt>Comprobantes</dt><dd>1.000 por mes <small>compartidos entre las empresas</small></dd></div>
+          <div><dt>Comprobantes</dt><dd>1.000 por mes<small>compartidos entre las empresas</small></dd></div>
         </dl>
-        <ul class="plan-extras">
-          <li>API REST</li>
-          <li>Webhooks</li>
-          <li>Multiempresa</li>
-        </ul>
-        <div class="plan-addon">
-          <span>+ Módulo Inventario</span>
-          <strong>₡13.000 <small>+ IVA / mes</small></strong>
-        </div>
-        <a href="/demo" class="btn btn-outline">Solicitar demo →</a>
+        <ul class="plan-extras"><li>API REST</li><li>Webhooks</li><li>Multiempresa</li></ul>
+        <a href="/demo?plan=contador" class="btn btn-outline">Solicitar demo</a>
       </article>
+    </div>
+
+    <div class="addon">
+      <span class="mod-ico"><svg class="ico"><use href="#i-box"/></svg></span>
+      <div>
+        <h3>Módulo Inventario <span class="badge">Complemento</span></h3>
+        <p>Se contrata aparte y se agrega a los planes Negocio y Contador. Existencias por sucursal, movimientos y compras desde XML.</p>
+      </div>
+      <div class="addon-price"><strong>₡13.000</strong><small>+ IVA / mes · <b style="font-weight:500">₡14.690</b> con IVA</small><a href="/demo?plan=inventario" class="btn btn-outline btn-sm" style="margin-top:8px">Consultar</a></div>
+    </div>
+
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <caption class="sr-only">Comparación de planes</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Esencial</th><th scope="col" class="rec">Negocio</th><th scope="col">Contador</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Empresas</th><td class="num">1</td><td class="num rec">1</td><td class="num">Hasta 5</td></tr>
+          <tr><th scope="row">Sucursales</th><td class="num">1</td><td class="num rec">3</td><td class="num">10</td></tr>
+          <tr><th scope="row">Usuarios</th><td class="num">1</td><td class="num rec">3</td><td class="num">5</td></tr>
+          <tr><th scope="row">Comprobantes por mes</th><td class="num">50</td><td class="num rec">250</td><td class="num">1.000 compartidos</td></tr>
+          <tr><th scope="row">API REST</th><td class="n">—</td><td class="y rec">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Webhooks</th><td class="n">—</td><td class="n rec">—</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Multiempresa</th><td class="n">—</td><td class="n rec">—</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Módulo Inventario (₡13.000 + IVA)</th><td class="n">—</td><td class="y rec">Opcional</td><td class="y">Opcional</td></tr>
+          <tr><th scope="row">Precio mensual + IVA</th><td class="num">₡3.900</td><td class="num rec">₡7.900</td><td class="num">₡19.900</td></tr>
+          <tr><th scope="row">Precio mensual con IVA</th><td class="num">₡4.407</td><td class="num rec">₡8.927</td><td class="num">₡22.487</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="includes">
@@ -289,33 +405,58 @@
 </section>
 
 <!-- API -->
-<section class="section" id="api">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">API</p>
+<section class="section alt" id="api">
+  <div class="wrap api">
+    <div>
+      <p class="eyebrow">Documentación API</p>
       <h2 class="title">Integrá tu sistema.</h2>
       <p class="lede">Emití comprobantes desde tu ERP, punto de venta o sistema propio con la API REST. Autenticación por API key, respuesta asíncrona y webhooks. Disponible en Negocio y Contador.</p>
+      <a href="/docs" class="btn btn-primary">Ver documentación</a>
     </div>
-    <a href="/docs" class="btn btn-primary" style="margin-top:8px">Ver documentación →</a>
+    <div>
+      <pre class="code" aria-label="Ejemplo de consulta a la API"><span class="c"># Listar comprobantes</span>
+curl -H <span class="k">"X-Api-Key: TU_KEY"</span> \
+  https://api.facturacore.dedyn.io/api/v1/documents</pre>
+      <p class="code-cap">Ejemplo de la documentación pública. Los comprobantes del ambiente Sandbox no tienen validez tributaria.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas frecuentes -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="title">Antes de empezar.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Cómo solicito mi acceso?</summary><div class="ans"><p>Completá el <a href="/demo">formulario de demostración</a>. Te contactamos, te mostramos el sistema y, si avanzás, creamos tu cuenta y te ayudamos con los datos de tu empresa y la conexión a Hacienda. No hay registro público de cuentas.</p></div></details>
+      <details><summary>¿Necesito instalar algún programa?</summary><div class="ans"><p>No. FacturaCore funciona desde el navegador, en computadora o teléfono.</p></div></details>
+      <details><summary>¿Puedo utilizar varias empresas?</summary><div class="ans"><p>Sí, con el plan Contador: hasta 5 empresas y 10 sucursales desde una sola sesión, con configuración, historial y reportes separados por empresa. Los planes Esencial y Negocio incluyen 1 empresa.</p></div></details>
+      <details><summary>¿Cómo funciona el módulo de inventario?</summary><div class="ans"><p>Es un complemento independiente de ₡13.000 + IVA al mes (₡14.690 con IVA) que se agrega a los planes Negocio y Contador. Controla existencias por sucursal con alerta de mínimo, registra entradas, salidas, ajustes y traslados, y permite cargar compras desde el XML del proveedor.</p></div></details>
+      <details><summary>¿Puedo darle acceso a mi contador?</summary><div class="ans"><p>Estamos preparando un portal de contadores con acceso por invitación y permisos de consulta. Todavía no está publicado; cuando lo esté lo anunciaremos aquí. Mientras tanto, podés descargar y compartir el XML y el PDF de tus comprobantes y exportar tus reportes a Excel.</p></div></details>
+      <details><summary>¿Puedo integrar mi sistema mediante API?</summary><div class="ans"><p>Sí, en los planes Negocio y Contador (webhooks solo en Contador). Revisá la <a href="/docs">documentación de la API</a>. Cada empresa inicia en ambiente Sandbox, cuyos comprobantes no tienen validez tributaria, y pasa a Producción cuando tu integración esté lista.</p></div></details>
+      <details><summary>¿Cómo funcionan los límites mensuales?</summary><div class="ans"><p>Cada plan incluye una cantidad de comprobantes por mes: 50 en Esencial, 250 en Negocio y 1.000 en Contador, compartidos entre sus empresas. Los comprobantes no utilizados no se acumulan al mes siguiente. Los detalles están en la <a href="/legal/pagos">Política de Pagos</a>.</p></div></details>
+    </div>
   </div>
 </section>
 
 <!-- Contacto -->
-<section class="section" id="contacto">
+<section class="section alt" id="contacto">
   <div class="wrap start">
     <div id="como-empezar" class="anchor">
       <p class="eyebrow">Cómo empezar</p>
       <h2 class="title">En tres pasos.</h2>
       <ol class="steps">
-        <li><strong>Solicitá tu acceso</strong><p>Escribinos y te creamos una cuenta.</p></li>
+        <li><strong>Solicitá tu demostración</strong><p>Contanos de tu negocio y te creamos una cuenta si decidís avanzar.</p></li>
         <li><strong>Configurá tu empresa</strong><p>Te ayudamos con los datos y la conexión a Hacienda.</p></li>
         <li><strong>Empezá a facturar</strong><p>Creá y enviá tu primer comprobante electrónico.</p></li>
       </ol>
     </div>
     <aside class="cta" aria-labelledby="cta-title">
-      <h2 id="cta-title">Solicitá una demo.</h2>
+      <h2 id="cta-title">Solicitá una demostración.</h2>
       <p>Conocé el sistema y resolvé tus dudas antes de empezar.</p>
-      <a href="/demo" class="btn btn-light">Solicitar demo →</a>
+      <a href="/demo" class="btn btn-light">Solicitar demostración</a>
       <span class="cta-mail"><a href="mailto:soporte@facturacorecr.com">soporte@facturacorecr.com</a></span>
     </aside>
   </div>
@@ -323,20 +464,41 @@
 
 </main>
 
+<!--chrome:footer-->
 <footer class="foot">
-  <div class="wrap foot-in">
-    <a href="/" class="brand"><span>Factura<b>Core</b></span></a>
-    <p class="foot-copy">© 2026 FacturaCore · Comprobantes electrónicos v4.4 · Costa Rica</p>
-    <ul class="foot-links">
-      <li><a href="/docs">Docs</a></li>
-      <li><a href="/legal/privacidad">Privacidad</a></li>
-      <li><a href="/legal/terminos">Términos</a></li>
-      <li><a href="/legal/pagos">Pagos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-      <li><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar</a></li>
-    </ul>
+  <div class="wrap foot-top">
+    <div>
+      <a href="/" class="brand" aria-label="FacturaCore, inicio"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#00B86E"/><path d="M8 6h16v20l-3-2-3 2-3-2-3 2-4-2V6z" fill="#fff" fill-opacity=".15"/><path d="M8 6h16v20l-3-2-3 2-3-2-3 2-4-2V6z" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 11h10M11 15h10M11 19h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg><span>Factura<b>Core</b></span></a>
+      <p>Facturación electrónica, inventario y reportes para negocios y contadores de Costa Rica.</p>
+    </div>
+    <div>
+      <h2>Producto</h2>
+      <ul>
+        <li><a href="/#funciones">Funcionalidades</a></li>
+        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#planes">Planes</a></li>
+        <li><a href="/docs">Documentación API</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/legal/privacidad">Privacidad</a></li>
+        <li><a href="/legal/terminos">Términos y condiciones</a></li>
+        <li><a href="/legal/pagos">Política de pagos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href="/demo">Solicitar demo</a></li>
+        <li><a href="mailto:soporte@facturacorecr.com">soporte@facturacorecr.com</a></li>
+      </ul>
+    </div>
   </div>
+  <div class="wrap foot-bar">© 2026 FacturaCore · Comprobantes electrónicos v4.4 · Costa Rica</div>
 </footer>
+<!--/chrome:footer-->
 
 <script src="/assets/site.js" defer></script>
 </body>

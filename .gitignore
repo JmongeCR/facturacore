@@ -1,1 +1,6 @@
 .vercel
+
+.fonts.tmp
+.body.css
+*.tmp
+.claude/

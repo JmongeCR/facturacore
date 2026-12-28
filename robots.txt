@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /demo/gracias
+
+Sitemap: https://facturacore.vercel.app/sitemap.xml
