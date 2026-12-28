@@ -10,7 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 // Portales de acceso. Solo se enlazan los confirmados: poné `href` cuando un portal esté publicado.
 const PORTALS = [
   { icon: 'i-receipt', name: 'Facturación', desc: 'Emisión y administración', href: 'https://app.facturacore.dedyn.io' },
-  { icon: 'i-box', name: 'Inventario', desc: 'Existencias y movimientos', href: null },
+  { icon: 'i-box', name: 'Inventario', desc: 'Existencias y movimientos', href: 'https://inventory.facturacore.dedyn.io/' },
   { icon: 'i-briefcase', name: 'Contadores', desc: 'Acceso a tus clientes', href: null },
 ]
 

@@ -30,7 +30,7 @@ Verde principal `#065F46`, oscuro `#064E3B`, secundario `#059669`, suave `#D1FAE
 
 ## Cómo activar lo que está en preparación
 
-- **Portales Inventario y Contadores**: en `scripts/sync-chrome.mjs`, poner el `href` confirmado en `PORTALS` y ejecutar el script. Mientras no tengan `href` se muestran como «Próximamente» y no son enlaces.
+- **Portal de Contadores** (Inventario ya está enlazado): en `scripts/sync-chrome.mjs`, poner el `href` de producción confirmado y operativo en `PORTALS` y ejecutar el script. Mientras no tengan `href` se muestran como «Próximamente» y no son enlaces.
 - **Portal de contadores en la landing**: quitar la etiqueta «Próximamente» de la sección `#contadores` y del módulo en `#funciones` cuando se publique. No tiene precio definido.
 - **Comprobantes recibidos**: hoy figura como «Parcial». No anunciar la confirmación (Mensaje Receptor) hasta que esté implementada.
 - **WhatsApp Business**: asignar el número comercial confirmado a `FC_WHATSAPP` en `assets/site.js` (formato internacional sin `+`). Vacío, el botón no se crea.
