@@ -68,7 +68,7 @@ function header(page) {
     <nav aria-label="Principal">
       <ul class="nav-links" id="nav-links">
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
         <li><a href="/docs"${cur('docs')}>Documentación API</a></li>
         <li><a href="/#contacto">Contacto</a></li>
@@ -103,7 +103,7 @@ const footer = `<!--chrome:footer-->
       <h2>Producto</h2>
       <ul>
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#soluciones">Soluciones</a></li>
+        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
         <li><a href="/docs">Documentación API</a></li>
       </ul>

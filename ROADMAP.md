@@ -6,6 +6,8 @@
 
 - **WEB-01 · Cierre**: portal de Inventario habilitado en el menú Ingresar (https://inventory.facturacore.dedyn.io/, verificado operativo). Contadores sigue como «Próximamente» por no tener URL de producción confirmada. Logo con el verde oficial #00B86E; canonical temporal en facturacore.vercel.app; WhatsApp desactivado; PDF legales sin cambios.
 
+- **WEB-02 · Reorganización de funcionalidades** (`feat/web-02-features-reorg`): cuatro soluciones (Facturación, Inventario, Portal de contadores, Gestión empresarial), integraciones (API y webhooks) en sección propia, sin leyenda de estados; aviso solo donde hay algo pendiente.
+
 ## Pendiente
 
 - [ ] Publicar el enlace del portal de Contadores cuando su URL de producción esté confirmada y operativa.
