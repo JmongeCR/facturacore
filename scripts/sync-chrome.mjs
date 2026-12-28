@@ -11,7 +11,6 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PORTALS = [
   { icon: 'i-receipt', name: 'Facturación', desc: 'Emisión y administración', href: 'https://app.facturacore.dedyn.io' },
   { icon: 'i-box', name: 'Inventario', desc: 'Existencias y movimientos', href: 'https://inventory.facturacore.dedyn.io/' },
-  { icon: 'i-briefcase', name: 'Contadores', desc: 'Acceso a tus clientes', href: null },
 ]
 
 const PAGES = [
