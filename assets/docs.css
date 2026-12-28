@@ -38,8 +38,8 @@ code:not(pre code){font-family:var(--mono);font-size:.8125rem;background:var(--t
 
 /* ── Method badges ─────────────────────────────────────────── */
 .method{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.05em;padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:middle;color:#fff}
-.method-get{background:#1a7f4b}
-.method-post{background:#1E3A5F}
+.method-get{background:#059669}
+.method-post{background:#065F46}
 .method-patch{background:#8A5300}
 .method-delete{background:#B3261E}
 
