@@ -49,9 +49,7 @@
     <nav aria-label="Principal">
       <ul class="nav-links" id="nav-links">
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
-        <li><a href="/docs">Documentación API</a></li>
         <li><a href="/#contacto">Contacto</a></li>
         <li class="nav-only-mobile"><a href="https://app.facturacore.dedyn.io" target="_blank" rel="noopener">Ingresar a Facturación</a></li>
         <li class="nav-only-mobile"><a href="https://inventory.facturacore.dedyn.io/" target="_blank" rel="noopener">Ingresar a Inventario</a></li>
@@ -308,25 +306,6 @@
   </div>
 </section>
 
-<!-- API -->
-<section class="section alt" id="api">
-  <span id="integraciones"></span>
-  <div class="wrap api">
-    <div>
-      <p class="eyebrow">Integraciones</p>
-      <h2 class="title">API REST y webhooks.</h2>
-      <p class="lede">Emití comprobantes desde tu ERP, punto de venta o sistema propio con la API REST. Autenticación por API key y respuesta asíncrona. API REST en Negocio y Contador; webhooks en Contador.</p>
-      <a href="/docs" class="btn btn-primary">Ver documentación de la API</a>
-    </div>
-    <div>
-      <pre class="code" aria-label="Ejemplo de consulta a la API"><span class="c"># Listar comprobantes</span>
-curl -H <span class="k">"X-Api-Key: TU_KEY"</span> \
-  https://api.facturacore.dedyn.io/api/v1/documents</pre>
-      <p class="code-cap">Ejemplo de la documentación pública. Los comprobantes del ambiente Sandbox no tienen validez tributaria.</p>
-    </div>
-  </div>
-</section>
-
 <!-- Preguntas frecuentes -->
 <section class="section" id="faq">
   <div class="wrap">
@@ -380,7 +359,6 @@ curl -H <span class="k">"X-Api-Key: TU_KEY"</span> \
       <h2>Producto</h2>
       <ul>
         <li><a href="/#funciones">Funcionalidades</a></li>
-        <li><a href="/#api">Integraciones</a></li>
         <li><a href="/#planes">Planes</a></li>
         <li><a href="/docs">Documentación API</a></li>
       </ul>
